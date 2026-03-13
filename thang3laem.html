@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gửi cậu...</title>
+    <link rel="stylesheet" href="thang3laem.css">
+</head>
+<body>
+
+    <canvas id="canvas"></canvas>
+
+    <!-- Hiệu ứng trái tim rơi trên nền -->
+    <div class="hearts-bg">
+        <div class="falling-heart"></div>
+        <div class="falling-heart"></div>
+        <div class="falling-heart"></div>
+        <div class="falling-heart"></div>
+        <div class="falling-heart"></div>
+        <div class="falling-heart"></div>
+        <div class="falling-heart"></div>
+        <div class="falling-heart"></div>
+        <div class="falling-heart"></div>
+        <div class="falling-heart"></div>
+    </div>
+
+    <div style="text-align: center; width: 100%; position: relative; z-index: 2;">
+        <div class="intro-box">Kéo xuống dưới nhé ↓</div>
+    </div>
+    <div class="container" id="content-box">
+        <div class="text-box">
+            <div class="text-content">Tớ nhận được quà 14-2 của cậu rồi nhé. Lúc nhận xong tớ bất ngờ thật đấy, vì không nghĩ cậu lại chuẩn bị cho tớ như vậy.</div>
+        </div>
+
+        <div class="text-box">
+            <div class="text-content">Tớ đã suy nghĩ một chút trước khi nhắn lại, vì tớ muốn nói thật lòng. Tớ cũng có cảm tình với cậu từ trước rồi, chỉ là chưa có dịp nói ra thôi.<br><br>Nên khi biết tình cảm của cậu, tớ vừa vui vừa hơi ngại nữa.</div>
+        </div>
+
+        <div class="text-box">
+            <div class="text-content">Nếu cậu vẫn còn giữ ý nghĩ đó… thì tớ muốn nói là tớ đồng ý. Mình thử ở bên nhau nhé, từ từ thôi nhưng thật lòng với nhau.</div>
+        </div>
+
+        <div class="text-box last-box" id="final-question-box">
+            <img src="meme-tinh-yeu-thumbnail.jpg" alt="Meme Tình Yêu" class="final-img">
+            <div class="text-content final-text">Tối nay mình đi chơi cùng nhau nhé?</div>
+            
+            <div class="button-group" id="action-buttons">
+                <button class="btn btn-yes" id="btn-yes">Cóo</button>
+                <button class="btn btn-no" id="btn-no">Không</button>
+            </div>
+            
+            <div id="success-msg" class="success-msg" style="display: none;">
+                Oke nhaa! <span class="heart">❤️</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="thang3laem.js"></script>
+</body>
+</html>

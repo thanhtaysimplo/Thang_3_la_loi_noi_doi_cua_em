@@ -1,0 +1,386 @@
+body,
+html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    /* Remove height: 100% and hidden to allow scrolling */
+    background-color: #fdf6f5;
+    /* Màu be (kem sữa) nhạt làm nền */
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+#canvas {
+    position: fixed;
+    /* Đổi thành fixed để luôn nằm dưới khi cuộn */
+    top: 0;
+    left: 0;
+    z-index: 0;
+    /* Hạ xuống 0 để không đè lên nền HTML */
+    pointer-events: none;
+    /* Không cản trở cuộn/click */
+}
+
+/* Hiệu ứng trái tim rơi toàn màn hình */
+.hearts-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    /* Nổi lên trên canvas chặn */
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.falling-heart {
+    position: absolute;
+    top: -10vh;
+    /* Bắt đầu phía trên màn hình một xíu */
+    transform: translateY(0) scale(1) rotate(0deg);
+    opacity: 0;
+    /* Giấu trước khi rụng */
+    animation: fall 15s linear infinite;
+    /* Dùng font ASCII heart thay cho vẽ bằng border cho nhẹ mượt */
+    color: #ff3333;
+    /* Màu đỏ làm nền tảng */
+    font-family: Arial, sans-serif;
+}
+
+.falling-heart::after {
+    content: '❤';
+    font-size: 1.5rem;
+}
+
+/* Thêm ngẫu nhiên kích thước, vị trí rơi, và màu sắc sặc sỡ */
+.falling-heart:nth-child(1) {
+    left: 10%;
+    animation-duration: 18s;
+    animation-delay: 2s;
+    font-size: 1rem;
+    color: #ff0000;
+}
+
+/* Đỏ rực */
+.falling-heart:nth-child(2) {
+    left: 20%;
+    animation-duration: 22s;
+    animation-delay: 6s;
+    font-size: 2rem;
+    color: #ff5050;
+}
+
+/* Đỏ san hô */
+.falling-heart:nth-child(3) {
+    left: 35%;
+    animation-duration: 15s;
+    animation-delay: 1s;
+    font-size: 1.2rem;
+    color: #ff3399;
+}
+
+/* Hồng mười giờ */
+.falling-heart:nth-child(4) {
+    left: 50%;
+    animation-duration: 25s;
+    animation-delay: 8s;
+    font-size: 2.5rem;
+    color: #ff0040;
+}
+
+/* Đỏ hồng đậm */
+.falling-heart:nth-child(5) {
+    left: 65%;
+    animation-duration: 16s;
+    animation-delay: 0s;
+    font-size: 1.5rem;
+    color: #9900ff;
+}
+
+/* Tím đậm */
+.falling-heart:nth-child(6) {
+    left: 75%;
+    animation-duration: 20s;
+    animation-delay: 5s;
+    font-size: 1.1rem;
+    color: #ff6600;
+}
+
+/* Cam đậm */
+.falling-heart:nth-child(7) {
+    left: 85%;
+    animation-duration: 19s;
+    animation-delay: 3s;
+    font-size: 1.8rem;
+    color: #e60000;
+}
+
+/* Đỏ bã trầu */
+.falling-heart:nth-child(8) {
+    left: 95%;
+    animation-duration: 23s;
+    animation-delay: 7s;
+    font-size: 1.3rem;
+    color: #ff1a75;
+}
+
+/* Đỏ hồng tươi */
+.falling-heart:nth-child(9) {
+    left: 45%;
+    animation-duration: 17s;
+    animation-delay: 4s;
+    font-size: 1.6rem;
+    color: #cc0066;
+}
+
+/* Tím mận */
+.falling-heart:nth-child(10) {
+    left: 5%;
+    animation-duration: 21s;
+    animation-delay: 9s;
+    font-size: 2.2rem;
+    color: #ff4d4d;
+}
+
+/* Đỏ nhạt */
+
+@keyframes fall {
+    0% {
+        transform: translateY(-10vh) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.8;
+        /* Hiện rõ lên nhanh */
+    }
+
+    50% {
+        transform: translateY(50vh) rotate(180deg);
+        opacity: 0.8;
+    }
+
+    80% {
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Container của nội dung */
+.container {
+    position: relative;
+    z-index: 2;
+    /* Nằm trên canvas */
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30vh;
+    /* Thu hẹp lại khoảng cách giữa các khung */
+    padding-bottom: 30vh;
+    /* Không gian dư ở cuối */
+}
+
+/* Khung bắt đầu dành riêng cho chữ "Kéo xuống dưới nhé" */
+.intro-box {
+    background: #fffafa;
+    /* Trắng sữa pha be nhẹ */
+    border: 3px solid #ffccd5;
+    /* Viền hồng phấn mờ ảo */
+    border-radius: 30px;
+    padding: 30px 50px;
+    box-shadow: 0 10px 40px rgba(255, 182, 193, 0.4);
+    margin: 30vh auto;
+    display: inline-block;
+
+    color: #cc8b9b;
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    /* Chữ thật to */
+    font-weight: bold;
+    font-style: italic;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+
+    0%,
+    20%,
+    50%,
+    80%,
+    100% {
+        transform: translateY(0);
+    }
+
+    40% {
+        transform: translateY(-20px);
+    }
+
+    60% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Styling các khung chữ chung */
+.text-box {
+    background: #fff0f5;
+    /* Màu hồng be cực nhạt / LavenderBlush */
+    border: 3px solid #ffc0cb;
+    /* Viền hồng phấn (đậm lên tẹo) */
+    border-radius: 25px;
+    padding: 35px 45px;
+    box-shadow: 0 8px 32px rgba(255, 182, 193, 0.4);
+    /* Bóng hồng */
+    max-width: 80%;
+    margin: 0 auto;
+
+    /* Hiệu ứng ẩn hiện mượt mà ấn tượng khi cuộn */
+    opacity: 0;
+    transform: translateY(100px) scale(0.9);
+    /* Thu nhỏ và chìm xuống dưới */
+    transition: opacity 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+        transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Khi Javascript gán class .visible vào */
+.text-box.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    /* Phóng lớn về bình thường và nảy lên */
+}
+
+.text-content {
+    font-size: clamp(1.2rem, 4vw, 1.8rem);
+    color: #8a5a65;
+    /* Màu chữ nâu hồng, dịu mắt trên nền be */
+    font-weight: 500;
+    line-height: 1.7;
+    text-align: left;
+}
+
+.text-content p {
+    margin-bottom: 15px;
+}
+
+.text-content p:last-child {
+    margin-bottom: 0;
+}
+
+.heart {
+    color: #ff4d4d;
+    font-size: 1.2em;
+    display: inline-block;
+    margin-left: 5px;
+    animation: beat 0.8s infinite alternate;
+}
+
+@keyframes beat {
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.3);
+    }
+}
+
+/* Các class cho phần trả lời câu hỏi mượt mà */
+.final-img {
+    width: 80%;
+    /* To hơn chút như ý User */
+    max-width: 500px;
+    border-radius: 15px;
+    margin: 0 auto 10px auto;
+    /* Margin dưới bé đi để nút sát hơn */
+    display: block;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.final-text {
+    text-align: center !important;
+    font-size: clamp(1.8rem, 6vw, 2.8rem) !important;
+    /* Chữ to hơn */
+    margin-bottom: 10px;
+    /* Sát khung hơn */
+    font-weight: bold;
+}
+
+.button-group {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    margin-top: 15px;
+    /* Sát hình/chữ hơn */
+    width: 100%;
+    position: relative;
+    min-height: 140px;
+    /* Không gian để nút Có bự ra bên ngoài hộp */
+    z-index: 10;
+}
+
+.btn {
+    padding: 22px 55px;
+    /* Khung to hơn */
+    font-size: 1.8rem;
+    /* Chữ to hơn */
+    font-weight: bold;
+    border: none;
+    border-radius: 50px;
+    /* Bo tròn mạnh hơn cho hạp form to */
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 5;
+    white-space: nowrap;
+    outline: none;
+}
+
+.btn-yes {
+    background-color: #fffaf7;
+    /* Trắng sữa pha tẹo hồng ngà */
+    color: #ff6b81;
+    /* Chữ hồng đỏ nổi lên */
+    border: 3px solid #ff99b3;
+    /* Viền hồng pastel */
+    box-shadow: 0 5px 20px rgba(255, 179, 198, 0.4);
+}
+
+.btn-yes:hover {
+    background-color: #ffe6eb;
+    /* Đổi hồng siêu nhẹ khi di chuột */
+    transform: scale(1.05);
+    /* Transition nhẹ, do JS sẽ can thiệp scale chính */
+}
+
+.btn-no {
+    background-color: #ffffff;
+    /* Trắng thuần / trắng sữa */
+    color: #a0848a;
+    /* Chữ xám hồng */
+    border: 3px solid #e2d1cd;
+    position: relative;
+}
+
+.success-msg {
+    font-size: 3rem;
+    color: #ff4760;
+    font-weight: bold;
+    text-align: center;
+    margin-top: 20px;
+    animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes popIn {
+    0% {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
